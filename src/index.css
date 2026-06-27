@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-tertiary-container: #FAF9F6;
+  --color-secondary-fixed: #A39E93;
+  --color-tertiary-fixed: #1A1A1A;
+  --color-on-secondary-fixed-variant: #FAF9F6;
+  --color-surface-dim: #FAF9F6;
+  --color-on-primary: #FAF9F6;
+  --color-on-tertiary-fixed: #FAF9F6;
+  --color-on-error-container: #ffdad6;
+  --color-inverse-primary: #1A1A1A;
+  --color-tertiary-fixed-dim: #D1CCC0;
+  --color-surface-container-high: #D1CCC0;
+  --color-on-background: #1A1A1A;
+  --color-surface-container: #FAF9F6;
+  --color-on-surface-variant: #1A1A1A;
+  --color-error: #ba1a1a;
+  --color-on-secondary: #FAF9F6;
+  --color-surface-container-lowest: #FAF9F6;
+  --color-secondary-container: #FAF9F6;
+  --color-surface-variant: #EBE7DF;
+  --color-error-container: #ffdad6;
+  --color-primary: #1A1A1A;
+  --color-secondary: #FAF9F6;
+  --color-on-secondary-container: #1A1A1A;
+  --color-on-tertiary-fixed-variant: #EBE7DF;
+  --color-primary-fixed-dim: #1A1A1A;
+  --color-background: #FAF9F6;
+  --color-surface: #FAF9F6;
+  --color-tertiary: #FAF9F6;
+  --color-inverse-surface: #FAF9F6;
+  --color-on-primary-fixed: #FAF9F6;
+  --color-on-primary-container: #FAF9F6;
+  --color-primary-fixed: #FAF9F6;
+  --color-on-primary-fixed-variant: #FAF9F6;
+  --color-surface-container-highest: #B8B2A6;
+  --color-secondary-fixed-dim: #A39E93;
+  --color-surface-container-low: #EBE7DF;
+  --color-on-tertiary-container: #1A1A1A;
+  --color-on-error: #FAF9F6;
+  --color-on-secondary-fixed: #1A1A1A;
+  --color-primary-container: #1A1A1A;
+  --color-inverse-on-surface: #FAF9F6;
+  --color-outline: #1A1A1A;
+  --color-surface-tint: #1A1A1A;
+  --color-outline-variant: #1A1A1A;
+  --color-on-surface: #1A1A1A;
+  --color-surface-bright: #FAF9F6;
+  --color-on-tertiary: #1A1A1A;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Cormorant Garamond", serif;
+}
+
+/* Global resets and layout alignments */
+body {
+  background-color: #FAF9F6;
+  color: #1A1A1A;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+}
+
+/* Elegant Editorial layout alignments and panels */
+.glass-panel {
+  background: #FAF9F6;
+  border: 1px solid rgba(26, 26, 26, 0.1);
+}
+
+.glass-card {
+  background: #EBE7DF;
+  border: 1px solid rgba(26, 26, 26, 0.08);
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.glass-card:hover {
+  background: #FAF9F6;
+  box-shadow: 0 16px 40px rgba(26, 26, 26, 0.05);
+  border-color: rgba(26, 26, 26, 0.18);
+}
+
+/* Glowing borders replaced with delicate editorial lines */
+.glow-border {
+  position: relative;
+}
+
+.glow-border::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(to bottom, rgba(26, 26, 26, 0.15), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Warm, tactile paper vignette shading */
+.bg-vignette {
+  background: radial-gradient(circle at center, transparent 55%, rgba(26, 26, 26, 0.03) 100%);
+}
+
+/* Editorial film gradients (using deep neutral charcoal for safe overlay readability) */
+.movie-card-gradient {
+  background: linear-gradient(to top, rgba(26, 26, 26, 0.95) 0%, rgba(26, 26, 26, 0.4) 40%, rgba(26, 26, 26, 0) 100%);
+}
+
+.poster-gradient {
+  background: linear-gradient(to top, rgba(26, 26, 26, 0.9) 0%, rgba(26, 26, 26, 0.2) 60%, transparent 100%);
+}
+
+.hero-gradient {
+  background: linear-gradient(to bottom, rgba(26, 26, 26, 0.1) 0%, rgba(26, 26, 26, 0.75) 60%, rgba(26, 26, 26, 0.95) 100%);
+}
+
+/* Editorial elegant shadows instead of glowing crimson shadows */
+.glow-crimson {
+  box-shadow: 0 4px 20px rgba(26, 26, 26, 0.1);
+}
+
+/* Active watch category tab underlined elegant indicator */
+.active-tab-indicator {
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1.5px;
+  background: #1A1A1A;
+}
+
+/* Hide default browser scrollbars on scroll rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Dynamic pulse-soft keyframes */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 15s linear infinite;
+}

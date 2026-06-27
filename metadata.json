@@ -1,0 +1,6 @@
+{
+  "name": "CineVibe",
+  "description": "A highly polished, cinematic mood-based movie discoverer and watchlist manager.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
